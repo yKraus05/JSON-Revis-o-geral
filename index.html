@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revisão geral</title>
+    <style>
+        li{
+            color: red;
+            /*list-style-type: none;*/
+        }
+        span{
+            color: green;
+        }
+    </style>
+</head>
+<body>
+    <h1>Lista de alunos</h1>
+    <button onclick="atualizarJSON()">Atualizar lista</button>
+    <div id="lista"><br>Clique no botão para atualizar a lista de alunos</div>
+    <script>
+        function atualizarJSON(){
+         const lista = document.getElementById('lista');  
+         lista.innerHTML="Carregando...";
+         fetch('lista.json')
+         .then(response=>response.json())
+         .then(dados=>{
+            let conteudo = "<ol>"; // ol = ordenar por ordem numerica
+                dados.forEach(aluno =>{
+                    conteudo+=`<li><span>${aluno.nome}</span> - ${aluno.idade} anos</li>`
+                });
+            conteudo+="</ol>";
+            lista.innerHTML=conteudo;
+         })
+         .catch(erro => {
+            lista.innerText="Erro:Não foi possível carregar o JSON";
+            console.error("Erro",erro);
+         });
+        }
+    </script>
+</body>
+</html>
